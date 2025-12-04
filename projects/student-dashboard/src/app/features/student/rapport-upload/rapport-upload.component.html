@@ -1,0 +1,25 @@
+<!-- rapport-upload.component.html -->
+<article class="card" style="max-width: 520px;">
+  <h2>Dépôt de rapport</h2>
+  <div class="card-divider"></div>
+
+  <div class="upload-zone">
+    <input type="file" (change)="onFileSelected($event)" />
+    <p class="upload-hint">
+      Choisissez votre fichier de rapport (PDF, DOCX, …)
+    </p>
+    <p *ngIf="uploadFile">Fichier sélectionné : {{ uploadFile.name }}</p>
+
+    <button
+      class="auth-submit"
+      (click)="uploadRapport()"
+      [disabled]="uploadLoading"
+    >
+      {{ uploadLoading ? 'Envoi...' : 'Envoyer le rapport' }}
+    </button>
+
+    <p class="success" *ngIf="uploadMessage && !uploadLoading">
+      {{ uploadMessage }}
+    </p>
+  </div>
+</article>

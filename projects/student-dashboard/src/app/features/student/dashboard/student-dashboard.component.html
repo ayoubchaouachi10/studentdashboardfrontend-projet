@@ -1,0 +1,113 @@
+<!-- projects/student-dashboard/src/app/features/student/dashboard/student-dashboard.component.html -->
+<div class="dashboard-layout" *ngIf="!loading; else loadingTpl">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="avatar">
+        <span>{{ initials }}</span>
+      </div>
+      <div class="sidebar-title">Espace Étudiant</div>
+      <div class="sidebar-subtitle">{{ profile?.fullName || 'Étudiant' }}</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button
+        class="nav-item"
+        [class.active]="activeTab === 'profile'"
+        (click)="setTab('profile')"
+      >
+        <span class="nav-icon">👤</span>
+        <span>Profil</span>
+      </button>
+
+      <button
+        class="nav-item"
+        [class.active]="activeTab === 'edit'"
+        (click)="setTab('edit')"
+      >
+        <span class="nav-icon">✏️</span>
+        <span>Modifier Profil</span>
+      </button>
+
+      <button
+        class="nav-item"
+        [class.active]="activeTab === 'notifications'"
+        (click)="setTab('notifications')"
+      >
+        <span class="nav-icon">🔔</span>
+        <span>Notifications</span>
+      </button>
+
+      <button
+        class="nav-item"
+        [class.active]="activeTab === 'rapports'"
+        (click)="setTab('rapports')"
+      >
+        <span class="nav-icon">📄</span>
+        <span>Rapports</span>
+      </button>
+
+      <button
+        class="nav-item"
+        [class.active]="activeTab === 'upload'"
+        (click)="setTab('upload')"
+      >
+        <span class="nav-icon">📤</span>
+        <span>Dépôt</span>
+      </button>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      <span class="nav-icon">⏻</span>
+      <span>Déconnexion</span>
+    </button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+    <header class="content-header">
+      <div>
+        <h1>Mon espace</h1>
+        <p>Suivi de validation de votre stage</p>
+      </div>
+    </header>
+
+    <section *ngIf="error" class="error-banner">
+      {{ error }}
+    </section>
+
+    <!-- TAB: PROFIL -->
+    <section *ngIf="activeTab === 'profile' && profile" class="cards-section">
+      <app-profile-view [profile]="profile"></app-profile-view>
+    </section>
+
+    <!-- TAB: EDIT PROFIL -->
+    <section *ngIf="activeTab === 'edit' && profile" class="cards-section">
+      <app-student-profile-edit
+        [profile]="profile"
+        (profileUpdated)="onProfileUpdated($event)">
+      </app-student-profile-edit>
+    </section>
+
+    <!-- TAB: NOTIFICATIONS -->
+    <section *ngIf="activeTab === 'notifications'" class="cards-section">
+      <app-notification></app-notification>
+    </section>
+
+    <!-- TAB: RAPPORTS -->
+    <section *ngIf="activeTab === 'rapports'" class="cards-section">
+      <app-rapport-view></app-rapport-view>
+    </section>
+
+    <!-- TAB: DEPOT -->
+    <section *ngIf="activeTab === 'upload'" class="cards-section">
+      <app-rapport-upload></app-rapport-upload>
+    </section>
+  </main>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="dashboard-loading">
+    Chargement du tableau de bord...
+  </div>
+</ng-template>

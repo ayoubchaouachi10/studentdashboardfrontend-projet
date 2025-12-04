@@ -1,0 +1,55 @@
+<!-- profile-view.component.html -->
+<div class="cards-grid" *ngIf="profile">
+  <!-- Personal info -->
+  <article class="card">
+    <h2>Informations Personnelles</h2>
+    <div class="card-divider"></div>
+    <div class="info-grid">
+      <div class="info-label">ID :</div>
+      <div class="info-value">{{ profile?.id }}</div>
+
+      <div class="info-label">Nom :</div>
+      <div class="info-value">{{ profile?.fullName }}</div>
+
+      <div class="info-label">Email :</div>
+      <div class="info-value">{{ profile?.email || '—' }}</div>
+
+      <div class="info-label">Téléphone :</div>
+      <div class="info-value">{{ profile?.telephone || '—' }}</div>
+
+      <div class="info-label">Spécialité :</div>
+      <div class="info-value">{{ profile?.specialite }}</div>
+
+      <div class="info-label">Niveau :</div>
+      <div class="info-value">{{ profile?.niveau }}</div>
+    </div>
+  </article>
+
+  <!-- Internship info -->
+  <article class="card">
+    <h2>Stage</h2>
+    <div class="card-divider"></div>
+    <div class="info-grid">
+      <div class="info-label">Statut :</div>
+      <div class="info-value">{{ profile?.statut || '—' }}</div>
+
+      <div class="info-label">Type :</div>
+      <div class="info-value">{{ profile?.typeStage || '—' }}</div>
+
+      <div class="info-label">Entreprise :</div>
+      <div class="info-value">{{ profile?.nomEntreprise || '—' }}</div>
+
+      <div class="info-label">Tuteur :</div>
+      <div class="info-value">{{ profile?.tuteurEntreprise || '—' }}</div>
+
+      <div class="info-label">Email tuteur :</div>
+      <div class="info-value">{{ profile?.emailTuteur || '—' }}</div>
+
+      <div class="info-label">Début :</div>
+      <div class="info-value">{{ profile?.dateDebutStage || '—' }}</div>
+
+      <div class="info-label">Fin :</div>
+      <div class="info-value">{{ profile?.dateFinStage || '—' }}</div>
+    </div>
+  </article>
+</div>

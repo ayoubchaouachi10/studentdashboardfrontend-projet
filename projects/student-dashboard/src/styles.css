@@ -1,0 +1,25 @@
+/* You can add global styles to this file, and also import other style files */
+/* Global styles */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Fancy gradient background for the whole app */
+body {
+  background:
+    radial-gradient(circle at 0% 0%, #2196f3 0, transparent 55%),
+    radial-gradient(circle at 100% 100%, #42a5f5 0, transparent 55%),
+    linear-gradient(135deg, #f5f7fb 0, #e3ecff 40%, #f5f7fb 100%);
+  color: #222;
+}

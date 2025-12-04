@@ -1,0 +1,31 @@
+<!-- notification.component.html -->
+<article class="card">
+  <h2>Notifications</h2>
+  <div class="card-divider"></div>
+
+  <p *ngIf="loading">Chargement...</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="!loading && !error && notifications.length === 0">
+    Aucune notification.
+  </p>
+
+  <div class="notifications-list" *ngIf="notifications.length > 0">
+    <div
+      class="notification-item"
+      *ngFor="let n of notifications"
+      [class.read]="n.lue"
+    >
+      <div>
+        <div class="notif-message">{{ n.message }}</div>
+        <div class="notif-date">{{ n.dateCreation }}</div>
+      </div>
+      <button
+        class="notif-btn"
+        *ngIf="!n.lue"
+        (click)="markAsRead(n)"
+      >
+        Marquer comme lue
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,23 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="assets/enicar-logo.png" alt="ENICarthage" />
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/admin/etudiants" routerLinkActive="active">
+        <span class="icon">👥</span>
+        <span>Suivi des stages</span>
+      </a>
+
+      <a routerLink="/admin/etudiants/nouveau" routerLinkActive="active">
+        <span class="icon">➕</span>
+        <span>Ajouter un étudiant</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

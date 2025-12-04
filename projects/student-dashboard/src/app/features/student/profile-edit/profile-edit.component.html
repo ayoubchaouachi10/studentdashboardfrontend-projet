@@ -1,0 +1,103 @@
+<article class="card card-edit">
+  <h2>Modifier le profil</h2>
+  <div class="card-divider"></div>
+
+  <form [formGroup]="editForm" (ngSubmit)="saveProfile()">
+    <div class="info-grid">
+      <!-- Nom complet -->
+      <div class="info-label">Nom complet :</div>
+      <div class="info-value">
+        <input formControlName="fullName" />
+        <div
+          class="field-error"
+          *ngIf="editForm.get('fullName')?.hasError('required') && editForm.get('fullName')?.touched"
+        >
+          Le nom complet est obligatoire.
+        </div>
+      </div>
+
+      <!-- Téléphone -->
+      <div class="info-label">Téléphone :</div>
+      <div class="info-value">
+        <input formControlName="telephone" />
+        <div
+          class="field-error"
+          *ngIf="editForm.get('telephone')?.hasError('pattern') && editForm.get('telephone')?.touched"
+        >
+          Le téléphone doit contenir exactement 8 chiffres.
+        </div>
+      </div>
+
+      <!-- Spécialité -->
+      <div class="info-label">Spécialité :</div>
+      <div class="info-value">
+        <select formControlName="specialite">
+          <option value="" disabled>-- Choisir une spécialité --</option>
+          <option *ngFor="let s of specialites" [value]="s">
+            {{ s }}
+          </option>
+        </select>
+        <div
+          class="field-error"
+          *ngIf="editForm.get('specialite')?.hasError('required') && editForm.get('specialite')?.touched"
+        >
+          La spécialité est obligatoire.
+        </div>
+      </div>
+
+      <!-- Niveau -->
+      <div class="info-label">Niveau :</div>
+      <div class="info-value">
+        <select formControlName="niveau">
+          <option value="" disabled>-- Choisir un niveau --</option>
+          <option *ngFor="let n of niveaux" [value]="n">
+            {{ n }}
+          </option>
+        </select>
+        <div
+          class="field-error"
+          *ngIf="(editForm.get('niveau')?.hasError('required') ||
+                  editForm.get('niveau')?.hasError('pattern')) &&
+                 editForm.get('niveau')?.touched"
+        >
+          Le niveau doit être 1, 2 ou 3.
+        </div>
+      </div>
+
+      <!-- Entreprise -->
+      <div class="info-label">Entreprise :</div>
+      <div class="info-value">
+        <input formControlName="nomEntreprise" />
+      </div>
+
+      <!-- Tuteur -->
+      <div class="info-label">Tuteur :</div>
+      <div class="info-value">
+        <input formControlName="tuteurEntreprise" />
+      </div>
+
+      <!-- Email tuteur -->
+      <div class="info-label">Email tuteur :</div>
+      <div class="info-value">
+        <input formControlName="emailTuteur" />
+        <div
+          class="field-error"
+          *ngIf="editForm.get('emailTuteur')?.hasError('email') && editForm.get('emailTuteur')?.touched"
+        >
+          L'email du tuteur doit être valide.
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions row -->
+    <div class="form-actions">
+      <button class="auth-submit" type="submit" [disabled]="saveLoading">
+        {{ saveLoading ? 'Enregistrement...' : 'Enregistrer' }}
+      </button>
+
+      <p class="success" *ngIf="saveMessage && !saveLoading">
+        {{ saveMessage }}
+      </p>
+    </div>
+  </form>
+</article>
